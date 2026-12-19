@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 import { wa } from "@/lib/site";
 
@@ -21,6 +21,9 @@ type Problem = {
     cta: { label: string; href: string; external?: boolean; danger?: boolean };
   };
 };
+
+/** Tempo que cada problema fica na tela durante a troca automática (segundos). */
+const AUTO_SECONDS = 8;
 
 const PROBLEMS: Problem[] = [
   {
@@ -48,14 +51,26 @@ const PROBLEMS: Problem[] = [
     },
   },
   {
-    id: "hd", icon: "hdd", label: "HD", sub: "Disco rígido",
-    title: "HD: disco rígido",
-    intro: "Os HDs têm cabeças de leitura alinhadas milimetricamente sobre os discos. Poeira, oleosidade e tentativas sem a ferramenta certa podem causar danos irreversíveis. Por isso trabalhamos com os mesmos equipamentos usados nos EUA e no mundo.",
+    id: "hd", icon: "hdd", label: "HD interno", sub: "Desktop e notebook",
+    title: "HD interno: desktop e notebook",
+    intro: "Os HDs internos de computadores de mesa (3,5\") e de notebooks (2,5\") têm cabeças de leitura alinhadas milimetricamente sobre os discos. Poeira, oleosidade e tentativas sem a ferramenta certa podem causar danos irreversíveis. Por isso trabalhamos com os mesmos equipamentos usados nos EUA e no mundo.",
     blockTitle: "Sinais comuns",
     items: ["Faz barulho de \"clique\" ou não gira", "Não é reconhecido pelo computador", "Queimou, caiu ou molhou"],
     aside: {
       title: "Importante", danger: true,
       text: "Não abra o HD e não tente recuperar sozinho, com um amigo técnico ou com empresas sem qualificação. A maior parte das perdas permanentes acontece assim.",
+      cta: { label: "Diagnóstico grátis", href: "#envio" },
+    },
+  },
+  {
+    id: "hd-externo", icon: "hdd-ext", label: "HD externo", sub: "Portátil USB",
+    title: "HD externo: portátil USB",
+    intro: "Por serem levados de um lado para o outro, os HDs externos sofrem com quedas, cabos puxados e conectores quebrados. Muitas vezes o defeito está na placa USB da caixa e o disco por dentro ainda guarda os seus dados.",
+    blockTitle: "Sinais comuns",
+    items: ["Caiu ou levou um tranco enquanto estava ligado", "Conector USB quebrado ou com mau contato", "Não aparece no computador ou pede para formatar", "Faz barulho de \"clique\" ou não gira"],
+    aside: {
+      title: "Importante", danger: true,
+      text: "Não force o conector, não abra a caixa do HD e não aceite formatar quando o computador pedir. Desconecte e fale com a gente.",
       cta: { label: "Diagnóstico grátis", href: "#envio" },
     },
   },
@@ -125,8 +140,42 @@ export default function ProblemTabs() {
   const [current, setCurrent] = useState(PROBLEMS[0].id);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const panelsRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // troca automática: liga sozinha e para de vez quando o visitante escolhe uma aba
+  const [auto, setAuto] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const running = auto && !reduced;
+  const paused = hovered || focused || !visible;
+
+  const next = () => {
+    if (document.documentElement.classList.contains("a11y-motion")) return;
+    setCurrent((c) => PROBLEMS[(PROBLEMS.findIndex((p) => p.id === c) + 1) % PROBLEMS.length].id);
+  };
+
+  // respeita "reduzir movimento" do sistema
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // só anda quando a seção está na tela
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !("IntersectionObserver" in window)) return setVisible(true);
+    const obs = new IntersectionObserver(([en]) => setVisible(en.isIntersecting), { threshold: 0.3 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const select = (id: string, opts: { focus?: boolean; scroll?: boolean } = {}) => {
+    setAuto(false);
     setCurrent(id);
     if (opts.focus) tabRefs.current[id]?.focus();
     if (opts.scroll && window.innerWidth <= 1020) panelsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -136,7 +185,10 @@ export default function ProblemTabs() {
   useEffect(() => {
     const onOpen = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
-      if (PROBLEMS.some((p) => p.id === id)) setCurrent(id);
+      if (PROBLEMS.some((p) => p.id === id)) {
+        setAuto(false);
+        setCurrent(id);
+      }
     };
     window.addEventListener("hhd:open-tab", onOpen);
     return () => window.removeEventListener("hhd:open-tab", onOpen);
@@ -153,7 +205,7 @@ export default function ProblemTabs() {
   };
 
   return (
-    <section className="section section-alt" id="problemas">
+    <section className="section section-alt" id="problemas" ref={sectionRef}>
       <div className="container">
         <header className="section-head reveal">
           <span className="eyebrow">Entenda o seu caso</span>
@@ -161,7 +213,27 @@ export default function ProblemTabs() {
           <p>Cada problema pede um tratamento diferente. Veja o que fazer (e o que não fazer) enquanto fala com a gente.</p>
         </header>
 
-        <div className="tabs reveal">
+        {!reduced && (
+          <div className="tabs-auto reveal">
+            <button type="button" className="tabs-auto-btn" aria-pressed={!auto} onClick={() => setAuto((a) => !a)}>
+              {auto ? (
+                <><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" /></svg> Pausar troca automática</>
+              ) : (
+                <><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg> Trocar automaticamente</>
+              )}
+            </button>
+          </div>
+        )}
+
+        <div
+          className="tabs reveal"
+          data-paused={running && paused ? "" : undefined}
+          style={{ "--tab-time": `${AUTO_SECONDS}s` } as CSSProperties}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={() => setFocused(true)}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setFocused(false)}
+        >
           <div className="tablist" role="tablist" aria-label="Tipos de problema">
             {PROBLEMS.map((p, i) => {
               const selected = p.id === current;
@@ -179,6 +251,7 @@ export default function ProblemTabs() {
                 >
                   <span className="tab-icon"><Icon name={p.icon} /></span>
                   <span className="tab-text"><b>{p.label}</b><small>{p.sub}</small></span>
+                  {selected && running && <span className="tab-progress" aria-hidden="true" onAnimationEnd={next} />}
                 </button>
               );
             })}

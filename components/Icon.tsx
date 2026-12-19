@@ -2,7 +2,7 @@ import { SPRITE } from "@/lib/sprite";
 
 export type IconName =
   | "whats" | "phone" | "clock" | "pin" | "mail" | "check" | "box" | "form" | "shield"
-  | "server" | "lock" | "hdd" | "chip" | "usb" | "key" | "bug" | "trash" | "floppy"
+  | "server" | "lock" | "hdd" | "hdd-ext" | "chip" | "usb" | "key" | "bug" | "trash" | "floppy"
   | "print" | "barcode" | "a11y" | "sun" | "moon";
 
 export function Icon({ name, className = "" }: { name: IconName; className?: string }) {

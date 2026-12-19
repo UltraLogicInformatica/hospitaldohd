@@ -18,7 +18,7 @@ export default function Hero() {
             <span className="eyebrow reveal"><span className="pulse-dot" aria-hidden="true"></span> Pronto-atendimento para seus dados</span>
             <h1 className="reveal">Perdeu arquivos?<br /><span className="grad">A gente recupera.</span></h1>
             <p className="lead reveal">
-              Especialistas em recuperação de dados de HD, SSD, servidores, RAID, pendrive e cartão de memória desde 1997.{" "}
+              Especialistas em recuperação de dados de HD interno (desktop e notebook), HD externo, SSD, servidores, RAID, pendrive e cartão de memória desde 1997.{" "}
               <strong>Diagnóstico grátis e você só paga se recuperarmos os dados.</strong>
             </p>
             <div className="hero-ctas reveal">

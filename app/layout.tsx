@@ -9,7 +9,7 @@ import { IconSprite } from "@/components/Icon";
 export const metadata: Metadata = {
   title: "Hospital do HD® | Recuperação de dados em São Paulo desde 1997",
   description:
-    "Recuperação de dados de HD, SSD, servidores, RAID, pendrive, cartão de memória e ransomware em São Paulo. Diagnóstico grátis e você só paga se recuperarmos os dados.",
+    "Recuperação de dados de HD interno (desktop e notebook), HD externo, SSD, servidores, RAID, pendrive, cartão de memória e ransomware em São Paulo. Diagnóstico grátis e você só paga se recuperarmos os dados.",
 };
 
 export const viewport: Viewport = {

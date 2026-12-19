@@ -17,7 +17,9 @@ export default function Footer() {
           <ul>
             <li><a href="#servidores">Servidores e RAID</a></li>
             <li><a href="#problemas" onClick={() => openProblemTab("ransomware")}>Ransomware e vírus</a></li>
-            <li><a href="#problemas" onClick={() => openProblemTab("hd")}>HD e SSD</a></li>
+            <li><a href="#problemas" onClick={() => openProblemTab("hd")}>HD interno (desktop e notebook)</a></li>
+            <li><a href="#problemas" onClick={() => openProblemTab("hd-externo")}>HD externo</a></li>
+            <li><a href="#problemas" onClick={() => openProblemTab("ssd")}>SSD e NVMe</a></li>
             <li><a href="#problemas" onClick={() => openProblemTab("pendrive")}>Pendrive e cartão</a></li>
           </ul>
         </div>
