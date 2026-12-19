@@ -19,7 +19,7 @@ export default function Hero() {
             <h1 className="reveal">Perdeu arquivos?<br /><span className="grad">A gente recupera.</span></h1>
             <p className="lead reveal">
               Especialistas em recuperação de dados de HD, SSD, servidores, RAID, pendrive e cartão de memória desde 1997.{" "}
-              <strong>Diagnóstico grátis e você só paga se recuperarmos.</strong>
+              <strong>Diagnóstico grátis e você só paga se recuperarmos os dados.</strong>
             </p>
             <div className="hero-ctas reveal">
               <a href={wa("Olá, gostaria de um diagnóstico grátis.")} className="btn btn-primary btn-lg" target="_blank" rel="noopener">
@@ -29,8 +29,8 @@ export default function Hero() {
             </div>
             <ul className="hero-badges reveal">
               <li><Icon name="check" /> Diagnóstico grátis</li>
-              <li><Icon name="check" /> Sem recuperação, sem custo</li>
-              <li><Icon name="check" /> Até 3x sem juros</li>
+              <li><Icon name="check" /> Sem recuperação dos dados, sem custo</li>
+              <li><Icon name="check" /> Até 5x sem juros</li>
             </ul>
           </div>
           <div className="hero-art reveal">
@@ -45,7 +45,7 @@ export default function Hero() {
         <div className="container stats-grid">
           <div className="stat reveal"><strong data-count="29" data-suffix=" anos" id="yearsExp">29 anos</strong><span>de experiência</span></div>
           <div className="stat reveal"><strong data-count="64000" data-prefix="+">+64.000</strong><span>equipamentos recebidos</span></div>
-          <div className="stat reveal"><strong>R$ 0</strong><span>se não recuperarmos</span></div>
+          <div className="stat reveal"><strong>R$ 0</strong><span>se não recuperarmos os dados</span></div>
           <div className="stat reveal"><strong>Sede própria</strong><span>no centro de São Paulo</span></div>
         </div>
       </section>

@@ -28,8 +28,8 @@ export default function HowItWorks() {
         <div className="guarantee reveal">
           <span className="guarantee-icon"><Icon name="shield" /></span>
           <div>
-            <h3>Só cobramos se recuperarmos seus dados</h3>
-            <p>Se não conseguirmos recuperar, você <strong>não paga nada pela recuperação</strong>. Sem taxas e sem pegadinhas.</p>
+            <h3>Só cobramos se recuperarmos os dados</h3>
+            <p>Se não conseguirmos recuperar os dados, você <strong>não paga nada pela recuperação</strong>. Sem taxas e sem pegadinhas.</p>
           </div>
           <a href={wa("Olá, gostaria de um diagnóstico grátis.")} className="btn btn-white btn-lg" target="_blank" rel="noopener">
             Quero meu diagnóstico grátis
