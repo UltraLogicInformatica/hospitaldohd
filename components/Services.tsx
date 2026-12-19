@@ -5,7 +5,8 @@ import { openProblemTab } from "@/lib/site";
 
 const SERVICES: { icon: IconName; title: string; text: string; tab?: string; red?: boolean }[] = [
   { icon: "lock", title: "Ransomware e vírus", text: "Arquivos sequestrados ou corrompidos por ataque. Não pague o resgate antes de falar com a gente.", tab: "ransomware", red: true },
-  { icon: "hdd", title: "HD (disco rígido)", text: "Barulho, não reconhece, queimado, caiu no chão ou foi formatado.", tab: "hd" },
+  { icon: "hdd", title: "HD interno (desktop e notebook)", text: "HD do computador de mesa ou do notebook com barulho, que não reconhece, queimou ou foi formatado.", tab: "hd" },
+  { icon: "hdd-ext", title: "HD externo", text: "HD portátil USB que caiu no chão, está com o conector quebrado, não aparece ou pede para formatar.", tab: "hd-externo" },
   { icon: "chip", title: "SSD e NVMe", text: "SSD que sumiu do sistema, travou em modo seguro ou perdeu dados após atualização.", tab: "ssd" },
   { icon: "usb", title: "Pendrive, cartão e celular", text: "Cartão SD, microSD, pendrive quebrado e chips de memória.", tab: "pendrive" },
   { icon: "key", title: "BitLocker e criptografia", text: "Discos criptografados com falha física ou lógica.", tab: "bitlocker" },

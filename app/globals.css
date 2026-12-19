@@ -258,6 +258,7 @@ p { margin: 0 0 1em; }
 
 /* Cards de serviços */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.cards .card-featured { grid-column: 1 / -1; } /* 7 cards: o destaque ocupa a linha inteira */
 .card {
   position: relative; display: flex; flex-direction: column; padding: 1.7rem; border-radius: var(--radius); background: var(--surface);
   border: 1px solid var(--border); color: var(--text); text-decoration: none; overflow: hidden;
@@ -281,7 +282,9 @@ p { margin: 0 0 1em; }
 /* Abas: menu vertical em 2 colunas + conteúdo ao lado */
 .tabs { display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; align-items: start; }
 .tablist { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; position: sticky; top: 190px; }
+.tablist button:last-child:nth-child(odd) { grid-column: 1 / -1; } /* número ímpar de abas: a última ocupa a linha */
 .tablist button {
+  position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; text-align: left; padding: 1rem; border-radius: 16px; cursor: pointer;
   border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font: inherit;
   transition: transform .3s var(--ease), border-color .3s, box-shadow .3s, background .3s, color .3s;
@@ -298,6 +301,21 @@ p { margin: 0 0 1em; }
 .tabpanels { background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); min-height: 100%; }
 .tabpanel { padding: clamp(1.4rem, 3vw, 2.4rem); animation: tabIn .45s var(--ease); font-size: 1.1rem; }
 @keyframes tabIn { from { opacity: 0; transform: translateY(10px); } }
+/* detalhes entram em cascata a cada troca */
+.tabpanel .panel-main > *, .tabpanel .panel-aside { animation: tabItemIn .55s var(--ease) both; }
+.tabpanel .panel-main > p { animation-delay: .07s; }
+.tabpanel .panel-block { animation-delay: .14s; }
+.tabpanel .panel-aside { animation-delay: .21s; }
+@keyframes tabItemIn { from { opacity: 0; transform: translateY(14px); } }
+/* troca automática: barra de tempo na aba ativa */
+.tab-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255,255,255,.85); transform-origin: left; transform: scaleX(0); animation: tabProgress var(--tab-time, 8s) linear forwards; }
+@keyframes tabProgress { to { transform: scaleX(1); } }
+.tabs[data-paused] .tab-progress { animation-play-state: paused; }
+.tabs-auto { display: flex; justify-content: flex-end; margin: -1rem 0 .8rem; }
+.tabs-auto-btn { display: inline-flex; align-items: center; gap: .4em; background: none; border: 1px solid var(--border); color: var(--muted); font: 600 .85rem var(--font-body, inherit); padding: .4em .9em; border-radius: 99px; cursor: pointer; transition: color .2s, border-color .2s; }
+.tabs-auto-btn:hover { color: var(--blue); border-color: var(--blue); }
+.tabs-auto-btn svg { width: 14px; height: 14px; }
+.a11y-motion .tabs-auto, .a11y-motion .tab-progress { display: none; }
 .panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.5rem; align-items: stretch; }
 .panel-main { display: contents; }
 .panel-main > h3, .panel-main > p { grid-column: 1 / -1; }

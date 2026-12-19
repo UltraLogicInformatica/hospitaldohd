@@ -5,7 +5,7 @@ import { Icon } from "./Icon";
 import { ADDRESS, EMAIL, PHONES, wa } from "@/lib/site";
 
 const STEPS = ["Seus dados", "Endereço", "Equipamento", "Autorização"];
-const TIPOS = ["HD", "SSD / NVMe", "Servidor / RAID", "Pendrive / Cartão", "Outro"];
+const TIPOS = ["HD interno (desktop / notebook)", "HD externo", "SSD / NVMe", "Servidor / RAID", "Pendrive / Cartão", "Outro"];
 const SISTEMAS = ["Windows", "DOS", "Linux", "Mac", "Unix", "Outros"];
 const AUTORIZACAO =
   "autorizo a recuperação de dados e a abertura do hard disk, caso seja necessário: verificação de risco (platter), troca de cabeça, motor danificado. O Hospital do HD não se responsabiliza por falta de dados, HD enviado errado pelo cliente, abertura de HD para verificação, dados sobrescritos, vírus, falta de backup, falha mecânica, HD com lacre rompido e garantia do fabricante.";
