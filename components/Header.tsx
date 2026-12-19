@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
-import { HOURS, PHONES, TEL, WHATSAPP_SECOND, wa } from "@/lib/site";
+import { PHONES, TEL, WHATSAPP_SECOND, wa } from "@/lib/site";
 
 type Theme = "light" | "dark";
 type A11yKey = "contrast" | "motion" | "links" | "dyslexia";
@@ -202,7 +202,6 @@ export default function Header() {
             </ul>
             <div className="nav-mobile-extra">
               <a href="#envio" className="btn btn-primary" onClick={() => setMenuOpen(false)}>Enviar meu disco</a>
-              <p><Icon name="clock" /> {HOURS}</p>
               <p>
                 Fixos: <a href={TEL.fixo1}>{PHONES.fixo1}</a> · <a href={TEL.fixo2}>{PHONES.fixo2}</a> ·{" "}
                 <a href={TEL.fixo3}>{PHONES.fixo3}</a>
@@ -210,13 +209,12 @@ export default function Header() {
             </div>
           </nav>
           <div className="nav-right">
-            <span className="nav-hours"><Icon name="clock" /> {HOURS}</span>
-            <a href="#envio" className="btn btn-white btn-sm nav-send"><Icon name="form" /> Enviar disco</a>
+            <a href="#envio" className="btn btn-white btn-sm nav-send"><Icon name="form" /> Endereço e envio de disco</a>
           </div>
           <div className="mobile-quick">
             <a href={wa()} target="_blank" rel="noopener"><Icon name="whats" /> WhatsApp</a>
             <a href={TEL.fixo1}><Icon name="phone" /> Ligar</a>
-            <a href="#envio"><Icon name="form" /> Enviar disco</a>
+            <a href="#envio"><Icon name="form" /> Endereço e envio de disco</a>
           </div>
         </div>
       </div>
