@@ -303,7 +303,7 @@ export const en: Dict = {
     email: "Email",
     address: "Address",
     hours: "Hours",
-    hoursText: "Mon–Fri 9am to 6pm · Sat 9am to 1pm (Brasília time)",
+    hoursText: "Mon–Fri 9am to 6pm · Sat 9am to 12pm (Brasília time)",
     mapTitle: "Map: Hospital do HD, Rua Maria Paula 123, São Paulo",
   },
 

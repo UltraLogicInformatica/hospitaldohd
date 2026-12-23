@@ -43,7 +43,7 @@ export default function Hero({ t, s, locale }: { t: Dict["hero"]; s: Dict["stats
 
       <section className="stats" aria-label={s.label}>
         <div className="container stats-grid">
-          <div className="stat reveal"><strong data-count="29" data-suffix={s.yearsSuffix} id="yearsExp">{`29${s.yearsSuffix}`}</strong><span>{s.years}</span></div>
+          <div className="stat reveal"><strong data-count="30" data-suffix={s.yearsSuffix} id="yearsExp">{`30${s.yearsSuffix}`}</strong><span>{s.years}</span></div>
           <div className="stat reveal">
             <strong data-count={d.count} data-prefix={d.prefix} data-suffix={d.suffix}>{`${d.prefix}${d.count.toLocaleString(locale)}${d.suffix}`}</strong>
             <span>{d.label}</span>
