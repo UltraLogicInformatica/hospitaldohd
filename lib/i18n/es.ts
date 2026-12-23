@@ -218,7 +218,7 @@ export const es: Dict = {
       { title: "Hable con nosotros", text: "Por WhatsApp, teléfono o formulario. Le explicamos cómo proteger sus datos hasta que llegue el equipo." },
       { title: "Diagnóstico gratis", text: "Tráigalo a nuestra oficina o envíelo por correo o transportadora. Lo evaluamos sin costo." },
       { title: "Usted verifica", text: "Una vez recuperados los datos, usted revisa los archivos en línea o en persona antes de pagar." },
-      { title: "Reciba sus datos", text: "Entregamos sus archivos en un disco duro o memoria USB." },
+      { title: "Reciba sus datos", text: "Enviamos los datos recuperados a través de una nube temporal, o usted nos proporciona un disco duro para hacer la copia." },
     ],
     guaranteeTitle: "Solo cobramos si recuperamos los datos",
     guaranteeText: "Si no logramos recuperar los datos, usted **no paga nada por la recuperación**. Sin tarifas y sin trampas.",

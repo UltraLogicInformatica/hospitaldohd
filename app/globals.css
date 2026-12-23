@@ -425,7 +425,8 @@ p { margin: 0 0 1em; }
 .pm-pix { color: #1f8f84; background: #fff; font-size: 1.05rem; }
 .pm-pix .i { width: 22px; height: 22px; color: #32bcad; }
 .pm-pix small { font: 600 .78rem var(--font-body); color: var(--muted); letter-spacing: 0; margin-left: .15em; }
-.contact-address:target { border-radius: 12px; animation: addrFlash 2.2s var(--ease); }
+.anchor { display: block; height: 0; }
+#endereco:target + .contact-grid .contact-address { border-radius: 12px; animation: addrFlash 2.2s var(--ease); }
 @keyframes addrFlash { 0%, 40% { background: var(--blue-50); box-shadow: 0 0 0 6px var(--blue-50); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
 .pay-note { display: block; margin-top: .9rem; color: var(--muted); }
 

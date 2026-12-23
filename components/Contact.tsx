@@ -5,6 +5,8 @@ import type { Dict } from "@/lib/i18n";
 export default function Contact({ t }: { t: Dict["contact"] }) {
   return (
     <section className="section" id="contato">
+      {/* âncora do botão "Endereço": leva ao início da seção */}
+      <span id="endereco" className="anchor" aria-hidden="true" />
       <div className="container contact-grid">
         <div className="reveal">
           <span className="eyebrow">{t.eyebrow}</span>
@@ -32,7 +34,7 @@ export default function Contact({ t }: { t: Dict["contact"] }) {
             <li>
               <a href={`mailto:${EMAIL}`}><Icon name="mail" /><span><small>{t.email}</small>{EMAIL}</span></a>
             </li>
-            <li id="endereco" className="contact-address">
+            <li className="contact-address">
               <span><Icon name="pin" /><span><small>{t.address}</small>{ADDRESS}</span></span>
             </li>
             <li>
