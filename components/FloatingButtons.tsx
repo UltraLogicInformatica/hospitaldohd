@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 import { wa } from "@/lib/site";
+import type { Dict } from "@/lib/i18n";
 
-export default function FloatingButtons() {
+export default function FloatingButtons({ t }: { t: Dict["fab"] }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -16,13 +17,13 @@ export default function FloatingButtons() {
 
   return (
     <>
-      <a className="fab-whats" href={wa("Olá, gostaria de obter informações sobre o Hospital do HD.")} target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+      <a className="fab-whats" href={wa(t.waMsg)} target="_blank" rel="noopener" aria-label={t.label}>
         <Icon name="whats" />
-        <span className="fab-label">Fale com a gente</span>
+        <span className="fab-label">{t.text}</span>
       </a>
       <button
         className={`to-top${showTop ? " show" : ""}`}
-        aria-label="Voltar ao topo"
+        aria-label={t.top}
         onClick={() => {
           window.scrollTo({ top: 0 });
           document.querySelector<HTMLElement>(".brand")?.focus();

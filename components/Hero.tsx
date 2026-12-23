@@ -1,7 +1,9 @@
 import { Icon } from "./Icon";
 import { wa } from "@/lib/site";
+import type { Dict } from "@/lib/i18n";
 
-export default function Hero() {
+export default function Hero({ t, s, locale }: { t: Dict["hero"]; s: Dict["stats"]; locale: string }) {
+  const d = s.devices;
   return (
     <>
       <section className="hero">
@@ -15,38 +17,39 @@ export default function Hero() {
         </div>
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow reveal"><span className="pulse-dot" aria-hidden="true"></span> Pronto-atendimento para seus dados</span>
-            <h1 className="reveal">Perdeu arquivos?<br /><span className="grad">A gente recupera.</span></h1>
+            <span className="eyebrow reveal"><span className="pulse-dot" aria-hidden="true"></span> {t.eyebrow}</span>
+            <h1 className="reveal">{t.title1}<br /><span className="grad">{t.title2}</span></h1>
             <p className="lead reveal">
-              Especialistas em recuperação de dados de HD interno (desktop e notebook), HD externo, SSD, servidores, RAID, pendrive e cartão de memória desde 1997.{" "}
-              <strong>Diagnóstico grátis e você só paga se recuperarmos os dados.</strong>
+              {t.lead}{" "}
+              <strong>{t.leadStrong}</strong>
             </p>
             <div className="hero-ctas reveal">
-              <a href={wa("Olá, gostaria de um diagnóstico grátis.")} className="btn btn-primary btn-lg" target="_blank" rel="noopener">
-                <Icon name="whats" /> Falar no WhatsApp
+              <a href={wa(t.waMsg)} className="btn btn-primary btn-lg" target="_blank" rel="noopener">
+                <Icon name="whats" /> {t.ctaWa}
               </a>
-              <a href="#envio" className="btn btn-outline btn-lg"><Icon name="box" /> Enviar meu disco</a>
+              <a href="#envio" className="btn btn-outline btn-lg"><Icon name="box" /> {t.ctaSend}</a>
             </div>
             <ul className="hero-badges reveal">
-              <li><Icon name="check" /> Diagnóstico grátis</li>
-              <li><Icon name="check" /> Sem recuperação dos dados, sem custo</li>
-              <li><Icon name="check" /> Até 5x sem juros</li>
+              {t.badges.map((b) => <li key={b}><Icon name="check" /> {b}</li>)}
             </ul>
           </div>
           <div className="hero-art reveal">
             <div className="mascot-frame">
-              <img src="/mascote.jpg" alt="Mascote do Hospital do HD: um médico sorridente examinando um HD com o estetoscópio" width={1090} height={810} />
+              <img src="/mascote.jpg" alt={t.mascotAlt} width={1090} height={810} />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="stats" aria-label="Números do Hospital do HD">
+      <section className="stats" aria-label={s.label}>
         <div className="container stats-grid">
-          <div className="stat reveal"><strong data-count="29" data-suffix=" anos" id="yearsExp">29 anos</strong><span>de experiência</span></div>
-          <div className="stat reveal"><strong data-count="64000" data-prefix="+">+64.000</strong><span>equipamentos recebidos</span></div>
-          <div className="stat reveal"><strong>R$ 0</strong><span>se não recuperarmos os dados</span></div>
-          <div className="stat reveal"><strong>Sede própria</strong><span>no centro de São Paulo</span></div>
+          <div className="stat reveal"><strong data-count="29" data-suffix={s.yearsSuffix} id="yearsExp">{`29${s.yearsSuffix}`}</strong><span>{s.years}</span></div>
+          <div className="stat reveal">
+            <strong data-count={d.count} data-prefix={d.prefix} data-suffix={d.suffix}>{`${d.prefix}${d.count.toLocaleString(locale)}${d.suffix}`}</strong>
+            <span>{d.label}</span>
+          </div>
+          <div className="stat reveal"><strong>{s.zero}</strong><span>{s.zeroLabel}</span></div>
+          <div className="stat reveal"><strong>{s.office}</strong><span>{s.officeLabel}</span></div>
         </div>
       </section>
     </>

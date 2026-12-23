@@ -1,14 +1,7 @@
 import { Fragment } from "react";
 import { Icon } from "./Icon";
 import { PHONES, TEL, wa } from "@/lib/site";
-
-const ITEMS = [
-  "RAID 0, 1, 5, 6, 10, 50 e JBOD",
-  "NAS e storage (Synology, QNAP, Dell, HP e outros)",
-  "Máquinas virtuais (VMware, Hyper-V)",
-  "Bancos de dados e sistemas de gestão",
-  "Compartilhamentos de rede atingidos por ransomware",
-];
+import type { Dict } from "@/lib/i18n";
 
 // cada linha do rack: true = disco ok, false = disco com falha
 const RACK = [
@@ -17,7 +10,7 @@ const RACK = [
   [true, false, true, true],
 ];
 
-export default function Servers() {
+export default function Servers({ t }: { t: Dict["servers"] }) {
   return (
     <section className="section servers" id="servidores">
       <div className="servers-bg" aria-hidden="true">
@@ -37,18 +30,15 @@ export default function Servers() {
       </div>
       <div className="container servers-grid">
         <div className="servers-copy">
-          <span className="eyebrow eyebrow-light">Para empresas</span>
-          <h2 className="reveal">Servidor parado é empresa parada.</h2>
-          <p className="reveal">
-            Recuperamos dados de servidores, storages e redes corporativas com falha de disco, RAID degradado, controladora queimada ou
-            ataque de ransomware. Atendimento prioritário e confidencial para a sua empresa voltar a operar o quanto antes.
-          </p>
+          <span className="eyebrow eyebrow-light">{t.eyebrow}</span>
+          <h2 className="reveal">{t.title}</h2>
+          <p className="reveal">{t.text}</p>
           <ul className="server-list reveal">
-            {ITEMS.map((t) => <li key={t}><Icon name="check" /> {t}</li>)}
+            {t.items.map((it) => <li key={it}><Icon name="check" /> {it}</li>)}
           </ul>
           <div className="hero-ctas reveal">
-            <a href={wa("Olá, preciso recuperar dados de um servidor da minha empresa.")} className="btn btn-white btn-lg" target="_blank" rel="noopener">
-              <Icon name="whats" /> Atendimento para empresas
+            <a href={wa(t.waMsg)} className="btn btn-white btn-lg" target="_blank" rel="noopener">
+              <Icon name="whats" /> {t.cta}
             </a>
             <a href={TEL.fixo1} className="btn btn-outline-light btn-lg"><Icon name="phone" /> {PHONES.fixo1}</a>
           </div>
@@ -65,13 +55,11 @@ export default function Servers() {
                 ))}
               </div>
             ))}
-            <div className="rack-label">RAID 5 · degradado → <b>recuperando</b></div>
+            <div className="rack-label">{t.rackStatus} <b>{t.rackRecovering}</b></div>
             <div className="progress"><span></span></div>
           </div>
           <div className="server-steps">
-            <div><b>1</b> Clonagem de todos os discos</div>
-            <div><b>2</b> Reconstrução virtual do RAID</div>
-            <div><b>3</b> Extração e validação dos dados</div>
+            {t.steps.map((s, i) => <div key={s}><b>{i + 1}</b> {s}</div>)}
           </div>
         </div>
       </div>

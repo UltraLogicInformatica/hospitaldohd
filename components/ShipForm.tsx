@@ -3,18 +3,16 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon } from "./Icon";
 import { ADDRESS, EMAIL, PHONES, wa } from "@/lib/site";
-
-const STEPS = ["Seus dados", "Endereço", "Equipamento", "Autorização"];
-const TIPOS = ["HD interno (desktop / notebook)", "HD externo", "SSD / NVMe", "Servidor / RAID", "Pendrive / Cartão", "Outro"];
-const SISTEMAS = ["Windows", "DOS", "Linux", "Mac", "Unix", "Outros"];
-const AUTORIZACAO =
-  "autorizo a recuperação de dados e a abertura do hard disk, caso seja necessário: verificação de risco (platter), troca de cabeça, motor danificado. O Hospital do HD não se responsabiliza por falta de dados, HD enviado errado pelo cliente, abertura de HD para verificação, dados sobrescritos, vírus, falta de backup, falha mecânica, HD com lacre rompido e garantia do fabricante.";
+import type { Dict } from "@/lib/i18n";
 
 function esc(s: string) {
   return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] as string);
 }
 
-export default function ShipForm() {
+export default function ShipForm({ t }: { t: Dict["form"] }) {
+  const STEPS = t.steps;
+  const f = t.f;
+  const AUTORIZACAO = t.authorization;
   const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
   const [error, setError] = useState("");
@@ -45,7 +43,7 @@ export default function ShipForm() {
       if (!ok) bad.push(f);
     });
     if (bad.length) {
-      setError("Preencha os campos obrigatórios marcados com * para continuar.");
+      setError(t.error);
       bad[0].focus();
       return false;
     }
@@ -83,13 +81,13 @@ export default function ShipForm() {
     const d = document.createElement("div");
     d.className = "print-sheet";
     d.innerHTML =
-      `<h1>Hospital do HD® · Ficha de envio de equipamento</h1>` +
+      `<h1>${t.sheet.title}</h1>` +
       `<div>${ADDRESS} · ${PHONES.whatsappMain} · ${EMAIL}</div>` +
-      `<h2>Cliente</h2><table>${rows([["Nome / Empresa", "nome"], ["CNPJ / CPF", "documento"], ["Inscrição estadual", "ie"], ["Contato", "contato"], ["Telefone", "tel"], ["Ramal", "ramal"], ["Celular", "cel"], ["E-mail", "email"]])}</table>` +
-      `<h2>Endereço</h2><table>${rows([["CEP", "cep"], ["Endereço", "endereco"], ["Número", "numero"], ["Complemento", "complemento"], ["Bairro", "bairro"], ["Cidade", "cidade"], ["Estado", "estado"], ["País", "pais"]])}</table>` +
-      `<h2>Equipamento</h2><table>${rows([["Tipo", "tipo"], ["Sistema operacional", "so"], ["Marca", "marca"], ["Modelo", "modelo"], ["Pastas", "pastas"], ["Quantidade de dados", "quantidade"], ["Arquivos / extensões", "extensoes"], ["O que aconteceu", "ocorrido"]])}</table>` +
-      `<h2>Autorização</h2><p>Eu, <b>${esc(value("aut_nome")) || "______________________________"}</b>, RG <b>${esc(value("aut_rg")) || "______________"}</b>, ${AUTORIZACAO}</p>` +
-      `<div class="sign"><div>Local e data</div><div>Assinatura do cliente</div></div>`;
+      `<h2>${t.sheet.client}</h2><table>${rows([[f.nome, "nome"], [f.documento, "documento"], [f.ie, "ie"], [t.sheet.contact, "contato"], [f.tel, "tel"], [f.ramal, "ramal"], [f.cel, "cel"], [f.email, "email"]])}</table>` +
+      `<h2>${t.sheet.address}</h2><table>${rows([[f.cep, "cep"], [f.endereco, "endereco"], [f.numero, "numero"], [f.complemento, "complemento"], [f.bairro, "bairro"], [f.cidade, "cidade"], [f.estado, "estado"], [f.pais, "pais"]])}</table>` +
+      `<h2>${t.sheet.device}</h2><table>${rows([[t.sheet.type, "tipo"], [t.sheet.os, "so"], [f.marca, "marca"], [f.modelo, "modelo"], [t.sheet.folders, "pastas"], [f.quantidade, "quantidade"], [f.extensoes, "extensoes"], [f.ocorrido, "ocorrido"]])}</table>` +
+      `<h2>${t.sheet.auth}</h2><p>${t.authPrefix} <b>${esc(value("aut_nome")) || "______________________________"}</b>, ${t.authRg} <b>${esc(value("aut_rg")) || "______________"}</b>, ${AUTORIZACAO}</p>` +
+      `<div class="sign"><div>${t.sheet.place}</div><div>${t.sheet.signature}</div></div>`;
     document.body.appendChild(d);
     document.body.classList.add("printing");
     window.print();
@@ -105,9 +103,9 @@ export default function ShipForm() {
     <section className="section" id="envio">
       <div className="container">
         <header className="section-head reveal">
-          <span className="eyebrow">Ficha de envio</span>
-          <h2>Envie seu equipamento</h2>
-          <p>Preencha online e imprima para enviar junto com o equipamento pelos Correios ou transportadora, ou entregar no nosso escritório.</p>
+          <span className="eyebrow">{t.eyebrow}</span>
+          <h2>{t.title}</h2>
+          <p>{t.intro}</p>
         </header>
 
         <form
@@ -129,92 +127,92 @@ export default function ShipForm() {
           </ol>
 
           <fieldset className={`form-step${step === 0 && !done ? " active" : ""}`} data-step="0">
-            <legend>Seus dados</legend>
+            <legend>{STEPS[0]}</legend>
             <div className="grid g-2">
-              <label>Nome / Empresa *<input name="nome" required autoComplete="name" /></label>
-              <label>CNPJ / CPF *<input name="documento" required inputMode="numeric" /></label>
-              <label>Inscrição estadual<input name="ie" /></label>
-              <label>Pessoa de contato<input name="contato" /></label>
-              <label>Telefone<input name="tel" type="tel" autoComplete="tel" /></label>
-              <label>Ramal<input name="ramal" inputMode="numeric" /></label>
-              <label>Celular / WhatsApp *<input name="cel" type="tel" required /></label>
-              <label>E-mail *<input name="email" type="email" required autoComplete="email" /></label>
+              <label>{f.nome} *<input name="nome" required autoComplete="name" /></label>
+              <label>{f.documento} *<input name="documento" required inputMode="numeric" /></label>
+              <label>{f.ie}<input name="ie" /></label>
+              <label>{f.contato}<input name="contato" /></label>
+              <label>{f.tel}<input name="tel" type="tel" autoComplete="tel" /></label>
+              <label>{f.ramal}<input name="ramal" inputMode="numeric" /></label>
+              <label>{f.cel} *<input name="cel" type="tel" required /></label>
+              <label>{f.email} *<input name="email" type="email" required autoComplete="email" /></label>
             </div>
           </fieldset>
 
           <fieldset className={`form-step${step === 1 && !done ? " active" : ""}`} data-step="1">
-            <legend>Endereço</legend>
+            <legend>{STEPS[1]}</legend>
             <div className="grid g-3">
-              <label>CEP<input name="cep" inputMode="numeric" autoComplete="postal-code" /></label>
-              <label className="span-2">Endereço<input name="endereco" autoComplete="address-line1" /></label>
-              <label>Nº<input name="numero" /></label>
-              <label>Complemento<input name="complemento" /></label>
-              <label>Bairro<input name="bairro" /></label>
-              <label>Cidade<input name="cidade" autoComplete="address-level2" /></label>
-              <label>Estado<input name="estado" autoComplete="address-level1" /></label>
-              <label>País<input name="pais" defaultValue="Brasil" autoComplete="country-name" /></label>
+              <label>{f.cep}<input name="cep" inputMode="numeric" autoComplete="postal-code" /></label>
+              <label className="span-2">{f.endereco}<input name="endereco" autoComplete="address-line1" /></label>
+              <label>{f.numero}<input name="numero" /></label>
+              <label>{f.complemento}<input name="complemento" /></label>
+              <label>{f.bairro}<input name="bairro" /></label>
+              <label>{f.cidade}<input name="cidade" autoComplete="address-level2" /></label>
+              <label>{f.estado}<input name="estado" autoComplete="address-level1" /></label>
+              <label>{f.pais}<input name="pais" defaultValue={t.defaultCountry} autoComplete="country-name" /></label>
             </div>
           </fieldset>
 
           <fieldset className={`form-step${step === 2 && !done ? " active" : ""}`} data-step="2">
-            <legend>Equipamento</legend>
-            <p className="field-title">Tipo de equipamento</p>
-            <div className="chips" role="group" aria-label="Tipo de equipamento">
-              {TIPOS.map((t) => (
+            <legend>{STEPS[2]}</legend>
+            <p className="field-title">{t.typeTitle}</p>
+            <div className="chips" role="group" aria-label={t.typeTitle}>
+              {t.types.map((t) => (
                 <label className="chip" key={t}><input type="radio" name="tipo" value={t} /><span>{t}</span></label>
               ))}
             </div>
-            <p className="field-title">Sistema operacional</p>
-            <div className="chips" role="group" aria-label="Sistema operacional">
-              {SISTEMAS.map((t) => (
+            <p className="field-title">{t.osTitle}</p>
+            <div className="chips" role="group" aria-label={t.osTitle}>
+              {t.os.map((t) => (
                 <label className="chip" key={t}><input type="checkbox" name="so" value={t} /><span>{t}</span></label>
               ))}
             </div>
             <div className="grid g-2">
-              <label>Marca do equipamento<input name="marca" /></label>
-              <label>Modelo do equipamento<input name="modelo" /></label>
+              <label>{f.marca}<input name="marca" /></label>
+              <label>{f.modelo}<input name="modelo" /></label>
             </div>
-            <p className="field-title">Arquivos mais importantes a serem recuperados</p>
+            <p className="field-title">{t.filesTitle}</p>
             <div className="grid g-3">
-              <label>Pastas<input name="pastas" /></label>
-              <label>Quantidade de dados<input name="quantidade" placeholder="ex.: 500 GB" /></label>
-              <label>Arquivos / extensões<input name="extensoes" placeholder="ex.: .docx, .jpg, .xml" /></label>
+              <label>{f.pastas}<input name="pastas" /></label>
+              <label>{f.quantidade}<input name="quantidade" placeholder={t.qtyPh} /></label>
+              <label>{f.extensoes}<input name="extensoes" placeholder={t.extPh} /></label>
             </div>
-            <label>Conte um pouco o que aconteceu com o equipamento<textarea name="ocorrido" rows={4} /></label>
+            <label>{f.ocorrido}<textarea name="ocorrido" rows={4} /></label>
           </fieldset>
 
           <fieldset className={`form-step${step === 3 && !done ? " active" : ""}`} data-step="3">
-            <legend>Autorização</legend>
+            <legend>{STEPS[3]}</legend>
             <div className="grid g-2">
-              <label>Nome completo *<input name="aut_nome" required value={autNome} onChange={(e) => setAutNome(e.target.value)} /></label>
-              <label>RG *<input name="aut_rg" required value={autRg} onChange={(e) => setAutRg(e.target.value)} /></label>
+              <label>{f.autNome} *<input name="aut_nome" required value={autNome} onChange={(e) => setAutNome(e.target.value)} /></label>
+              <label>{f.autRg} *<input name="aut_rg" required value={autRg} onChange={(e) => setAutRg(e.target.value)} /></label>
             </div>
             <div className="terms">
-              <p>Eu, <b>{autNome || "________"}</b>, RG <b>{autRg || "________"}</b>, {AUTORIZACAO}</p>
+              <p>{t.authPrefix} <b>{autNome || "________"}</b>, {t.authRg} <b>{autRg || "________"}</b>, {AUTORIZACAO}</p>
             </div>
-            <label className="check"><input type="checkbox" name="aceite" required /> Li e concordo com a autorização acima. *</label>
-            <label className="check"><input type="checkbox" name="lgpd" required /> Concordo com o uso dos meus dados para o atendimento, conforme a LGPD. *</label>
+            <label className="check"><input type="checkbox" name="aceite" required /> {t.agree} *</label>
+            <label className="check"><input type="checkbox" name="lgpd" required /> {t.lgpd} *</label>
           </fieldset>
 
           {error && <p className="form-error" role="alert">{error}</p>}
 
           {!done && (
             <div className="form-nav">
-              <button type="button" className="btn btn-ghost" disabled={step === 0} onClick={() => { setError(""); setStep((s) => s - 1); }}>← Voltar</button>
-              <button type="button" className="btn btn-ghost" data-print onClick={printSheet}><Icon name="print" /> Imprimir ficha</button>
-              {!last && <button type="button" className="btn btn-primary" onClick={next}>Continuar →</button>}
-              {last && <button type="submit" className="btn btn-primary">Enviar ficha</button>}
+              <button type="button" className="btn btn-ghost" disabled={step === 0} onClick={() => { setError(""); setStep((s) => s - 1); }}>{t.back}</button>
+              <button type="button" className="btn btn-ghost" data-print onClick={printSheet}><Icon name="print" /> {t.print}</button>
+              {!last && <button type="button" className="btn btn-primary" onClick={next}>{t.next}</button>}
+              {last && <button type="submit" className="btn btn-primary">{t.submit}</button>}
             </div>
           )}
 
           {done && (
             <div className="form-success">
               <div className="success-icon">✓</div>
-              <h3>Ficha preenchida!</h3>
-              <p>Imprima e envie junto com o equipamento para:<br /><b>{ADDRESS}</b></p>
+              <h3>{t.doneTitle}</h3>
+              <p>{t.doneText}<br /><b>{ADDRESS}</b></p>
               <div className="hero-ctas center">
-                <button type="button" className="btn btn-primary" onClick={printSheet}><Icon name="print" /> Imprimir ficha</button>
-                <a className="btn btn-outline" href={wa("Olá, preenchi a ficha de envio no site.")} target="_blank" rel="noopener">Avisar pelo WhatsApp</a>
+                <button type="button" className="btn btn-primary" onClick={printSheet}><Icon name="print" /> {t.print}</button>
+                <a className="btn btn-outline" href={wa(t.notifyMsg)} target="_blank" rel="noopener">{t.notify}</a>
               </div>
             </div>
           )}

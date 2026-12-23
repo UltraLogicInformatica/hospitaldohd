@@ -10,7 +10,7 @@ import { FOUNDED } from "@/lib/site";
  * - barra de progresso do RAID anima quando a seção aparece
  * - brilho que segue o mouse nos cards
  */
-export default function Effects() {
+export default function Effects({ locale }: { locale: string }) {
   useEffect(() => {
     const root = document.documentElement;
     const reduced = () => root.classList.contains("a11y-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,7 +20,7 @@ export default function Effects() {
     const yearsEl = document.getElementById("yearsExp");
     if (yearsEl) {
       yearsEl.dataset.count = String(years);
-      yearsEl.textContent = `${years} anos`;
+      yearsEl.textContent = `${years}${yearsEl.dataset.suffix ?? ""}`;
     }
 
     const reveals = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
@@ -41,7 +41,7 @@ export default function Effects() {
         if (t0 === null) t0 = t;
         const p = Math.min(1, (t - t0) / dur);
         const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        el.textContent = pre + v.toLocaleString("pt-BR") + suf;
+        el.textContent = pre + v.toLocaleString(locale) + suf;
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -94,7 +94,7 @@ export default function Effects() {
     cleanups.push(() => cards.forEach((c) => c.removeEventListener("pointermove", onMove)));
 
     return () => cleanups.forEach((fn) => fn());
-  }, []);
+  }, [locale]);
 
   return null;
 }

@@ -187,6 +187,20 @@ p { margin: 0 0 1em; }
 [data-theme="dark"] .theme-btn .sun { display: none; }
 [data-theme="dark"] .theme-btn .moon { display: inline-block; }
 .menu-btn { display: none; flex-direction: column; gap: 4px; }
+/* seletor de idioma */
+.lang { position: relative; }
+.lang-btn { width: auto; padding: 0 .75rem; border-radius: 999px; display: inline-flex; gap: .35rem; font: 700 .85rem var(--font-head); letter-spacing: .03em; }
+.lang-btn .i { width: 18px; height: 18px; }
+.lang-btn:hover { transform: none; }
+.lang-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; margin: 0; padding: .35rem; list-style: none; z-index: 6;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); animation: pop .25s var(--ease);
+}
+.lang-menu[hidden] { display: none; }
+.lang-menu a { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+.lang-menu a b { font: 800 .75rem var(--font-head); color: var(--blue); background: var(--blue-50); border-radius: 6px; padding: .2em .45em; min-width: 2.3em; text-align: center; }
+.lang-menu a:hover { background: var(--surface-2); }
+.lang-menu a[aria-current] { background: var(--blue-50); color: var(--blue); }
 .menu-btn span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease), opacity .3s; }
 .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
@@ -408,6 +422,11 @@ p { margin: 0 0 1em; }
 .pm-logo img { height: 34px; width: auto; display: block; }
 .pm-logo img.pm-wide { height: 28px; }
 .pm-boleto { color: var(--text); }
+.pm-pix { color: #1f8f84; background: #fff; font-size: 1.05rem; }
+.pm-pix .i { width: 22px; height: 22px; color: #32bcad; }
+.pm-pix small { font: 600 .78rem var(--font-body); color: var(--muted); letter-spacing: 0; margin-left: .15em; }
+.contact-address:target { border-radius: 12px; animation: addrFlash 2.2s var(--ease); }
+@keyframes addrFlash { 0%, 40% { background: var(--blue-50); box-shadow: 0 0 0 6px var(--blue-50); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
 .pay-note { display: block; margin-top: .9rem; color: var(--muted); }
 
 /* Formulário */
@@ -528,8 +547,12 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- Responsivo ---------- */
-@media (max-width: 1240px) {
-  .hc:nth-child(2) { display: none; }
+/* o segundo WhatsApp fica na seção de contato: no cabeçalho não cabe junto com o seletor de idioma */
+.hc:nth-child(2) { display: none; }
+@media (max-width: 1180px) {
+  .hc-phone { display: none; }
+  .nav a { padding-inline: .8rem; }
+  .nav a::after { left: .8rem; right: .8rem; }
 }
 @media (max-width: 1020px) {
   .menu-btn { display: inline-flex; }
@@ -583,7 +606,10 @@ p { margin: 0 0 1em; }
   .icon-btn .i { width: 18px; height: 18px; }
   .header-tools { gap: .25rem; flex: none; }
   .header-top-inner { gap: .5rem; }
-  .mobile-quick a { font-size: .88rem; padding: .8rem .25rem; }
+  .mobile-quick a { font-size: .84rem; padding: .8rem .2rem; }
+  .theme-btn { display: none; } /* o tema escuro continua no painel de acessibilidade */
+  .lang-btn { padding: 0 .55rem; font-size: .78rem; }
+  .lang-btn .i { display: none; }
   .tablist { grid-template-columns: 1fr 1fr; gap: .5rem; }
   .tablist button { padding: .75rem; flex-direction: row; align-items: center; gap: .6rem; }
   .tab-icon { width: 36px; height: 36px; flex: none; }
