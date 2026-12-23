@@ -1,23 +1,18 @@
 import { Icon } from "./Icon";
+import { Rich } from "./Rich";
 import { wa } from "@/lib/site";
+import type { Dict } from "@/lib/i18n";
 
-const STEPS = [
-  { title: "Fale com a gente", text: "Pelo WhatsApp, telefone ou formulário. Explicamos como proteger seus dados até a chegada do equipamento." },
-  { title: "Diagnóstico grátis", text: "Traga ao nosso escritório ou envie pelos Correios ou transportadora. Avaliamos sem custo." },
-  { title: "Você confere", text: "Recuperados os dados, você confere os arquivos online ou pessoalmente antes de pagar." },
-  { title: "Receba seus dados", text: "Entregamos seus arquivos em um HD ou pendrive." },
-];
-
-export default function HowItWorks() {
+export default function HowItWorks({ t }: { t: Dict["how"] }) {
   return (
     <section className="section" id="como-funciona">
       <div className="container">
         <header className="section-head reveal">
-          <span className="eyebrow">Simples e seguro, sem pegadinhas</span>
-          <h2>Como funciona</h2>
+          <span className="eyebrow">{t.eyebrow}</span>
+          <h2>{t.title}</h2>
         </header>
         <ol className="steps">
-          {STEPS.map((s, i) => (
+          {t.steps.map((s, i) => (
             <li className="step reveal" key={s.title}>
               <span className="step-num">{i + 1}</span>
               <h3>{s.title}</h3>
@@ -28,11 +23,11 @@ export default function HowItWorks() {
         <div className="guarantee reveal">
           <span className="guarantee-icon"><Icon name="shield" /></span>
           <div>
-            <h3>Só cobramos se recuperarmos os dados</h3>
-            <p>Se não conseguirmos recuperar os dados, você <strong>não paga nada pela recuperação</strong>. Sem taxas e sem pegadinhas.</p>
+            <h3>{t.guaranteeTitle}</h3>
+            <p><Rich text={t.guaranteeText} /></p>
           </div>
-          <a href={wa("Olá, gostaria de um diagnóstico grátis.")} className="btn btn-white btn-lg" target="_blank" rel="noopener">
-            Quero meu diagnóstico grátis
+          <a href={wa(t.waMsg)} className="btn btn-white btn-lg" target="_blank" rel="noopener">
+            {t.cta}
           </a>
         </div>
       </div>
