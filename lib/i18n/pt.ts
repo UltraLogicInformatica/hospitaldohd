@@ -218,7 +218,7 @@ export const pt = {
       { title: "Fale com a gente", text: "Pelo WhatsApp, telefone ou formulário. Explicamos como proteger seus dados até a chegada do equipamento." },
       { title: "Diagnóstico grátis", text: "Traga ao nosso escritório ou envie pelos Correios ou transportadora. Avaliamos sem custo." },
       { title: "Você confere", text: "Recuperados os dados, você confere os arquivos online ou pessoalmente antes de pagar." },
-      { title: "Receba seus dados", text: "Entregamos seus arquivos em um HD ou pendrive." },
+      { title: "Receba seus dados", text: "Enviamos os dados recuperados por uma nuvem temporária, ou você nos fornece um HD para fazermos a cópia." },
     ],
     guaranteeTitle: "Só cobramos se recuperarmos os dados",
     guaranteeText: "Se não conseguirmos recuperar os dados, você **não paga nada pela recuperação**. Sem taxas e sem pegadinhas.",
