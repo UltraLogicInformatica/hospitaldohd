@@ -303,7 +303,7 @@ export const pt = {
     email: "E-mail",
     address: "Endereço",
     hours: "Horário",
-    hoursText: "Seg–Sex 9h às 18h · Sáb 9h às 13h",
+    hoursText: "Seg–Sex 9h às 18h · Sáb 9h às 12h",
     mapTitle: "Mapa: Hospital do HD, Rua Maria Paula 123, São Paulo",
   },
 
